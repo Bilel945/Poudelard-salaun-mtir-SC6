@@ -1,6 +1,6 @@
 import random
 from utils.input_utils import load_fichier, demander_texte
-from univers.personnage import ajouter_objet, afficher_personnage
+from univers.personnages import ajouter_objet, afficher_personnage
 from univers.maison import actualiser_points_maison, afficher_maison_gagnante
 
 

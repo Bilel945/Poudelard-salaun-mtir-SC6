@@ -1,4 +1,11 @@
 def initialiser_personnage(nom, prenom, attributs):
+    if attributs is None:
+        attributs = {
+            "courage": 0,
+            "intelligence": 0,
+            "loyauté": 0,
+            "ambition": 0
+        }
     joueur = {
         "Nom": nom,
         "Prenom": prenom,

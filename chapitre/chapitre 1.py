@@ -2,10 +2,10 @@ from utils.input_utils import demander_choix
 from utils.input_utils import demander_texte
 from utils.input_utils import demander_nombre
 from utils.input_utils import load_fichier
-from Univers.personnages import initialiser_personnage
-from Univers.personnages import afficher_personnage
-from Univers.personnages import modifier_argent
-from Univers.personnages import ajouter_objet
+from univers.personnages import initialiser_personnage
+from univers.personnages import afficher_personnage
+from univers.personnages import modifier_argent
+from univers.personnages import ajouter_objet
 
 
 def introduction():
