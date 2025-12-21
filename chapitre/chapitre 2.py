@@ -1,4 +1,6 @@
-from utils.input_utils import demander_choix, demander_nombre, load_fichier
+from utils.input_utils import demander_choix
+from utils.input_utils import demander_nombre
+from utils.input_utils import load_fichier
 from univers.personnage import afficher_personnage
 from univers.maison import repartition_maison
 
