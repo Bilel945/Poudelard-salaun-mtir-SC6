@@ -1,7 +1,6 @@
 from utils.input_utils import demander_choix
-from utils.input_utils import demander_nombre
 from utils.input_utils import load_fichier
-from univers.personnages import afficher_personnage,initialiser_personnage
+from univers.personnages import afficher_personnage
 from univers.maison import repartition_maison
 
 
@@ -115,7 +114,6 @@ def installation_salle_commune(joueur, chemin_fichier="data/maisons.json"):
     message = ""
     couleurs = []
 
-    # On reste simple : soit c’est un dict, soit une liste
     if isinstance(infos, dict):
         if "description" in infos:
             description = infos["description"]
@@ -124,7 +122,6 @@ def installation_salle_commune(joueur, chemin_fichier="data/maisons.json"):
         if "couleurs" in infos:
             couleurs = infos["couleurs"]
     else:
-        # si c'est une liste : [description, message, couleurs]
         if len(infos) >= 1:
             description = infos[0]
         if len(infos) >= 2:

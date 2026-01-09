@@ -2,7 +2,7 @@
 def actualiser_points_maison(maisons, nom_maison, points):
     if nom_maison in maisons:
         ancien_score = maisons[nom_maison]
-        maisons[nom_maison] = ancienscore = ancien_score + points
+        maisons[nom_maison] =  ancien_score + points
         print(
             f"Les points de {nom_maison} ont été modifiés de {points}. "
             f"Nouveau total : {maisons[nom_maison]}."

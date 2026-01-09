@@ -10,13 +10,11 @@ def charger_sorts(chemin_fichier):
     sorts = []
 
     if isinstance(donnees, list):
-        # liste directe
         i = 0
         while i < len(donnees):
             sorts.append(donnees[i])
             i = i + 1
     else:
-        # dict : on prend les valeurs
         for cle in donnees:
             sorts.append(donnees[cle])
 
@@ -34,7 +32,7 @@ def apprendre_sorts(joueur, chemin_fichier="data/sorts.json"):
 
     appris = []
 
-    # objectif : 1 offensif, 1 defensif, 3 utilitaires
+
     while offensif < 1 or defensif < 1 or utilitaire < 3:
         sort = random.choice(sorts)
 
@@ -42,7 +40,6 @@ def apprendre_sorts(joueur, chemin_fichier="data/sorts.json"):
         type_sort = ""
         description = ""
 
-        # sort peut être dict ou liste
         if isinstance(sort, dict):
             if "nom" in sort:
                 nom = str(sort["nom"])
@@ -58,11 +55,11 @@ def apprendre_sorts(joueur, chemin_fichier="data/sorts.json"):
             if len(sort) >= 3:
                 description = str(sort[2])
 
-        # sécurité simple : si le sort n'a pas de nom/type, on recommence
+
         if nom == "" or type_sort == "":
             continue
 
-        # éviter les doublons
+
         deja = False
         i = 0
         while i < len(appris):
@@ -75,7 +72,7 @@ def apprendre_sorts(joueur, chemin_fichier="data/sorts.json"):
 
         t = type_sort.lower().strip()
 
-        # ne pas dépasser les quotas
+
         if t == "offensif":
             if offensif >= 1:
                 continue
@@ -86,7 +83,7 @@ def apprendre_sorts(joueur, chemin_fichier="data/sorts.json"):
             if utilitaire >= 3:
                 continue
 
-        # valider l'apprentissage
+
         appris.append({"nom": nom, "type": type_sort, "description": description})
         ajouter_objet(joueur, "Sortilèges", nom)
 
@@ -129,13 +126,12 @@ def charger_questions(chemin_fichier):
     return questions
 
 
-def quiz_magie(joueur, chemin_fichier="data/quiz_magie.json"):
+def quiz_magie( chemin_fichier="data/quiz_magie.json"):
     print("\n=== Quiz de magie ===")
     print("Tu dois répondre à 4 questions. Chaque bonne réponse rapporte 25 points.")
 
     questions = charger_questions(chemin_fichier)
 
-    # sélectionner 4 questions différentes
     selection = []
     while len(selection) < 4:
         q = random.choice(questions)
@@ -153,7 +149,6 @@ def quiz_magie(joueur, chemin_fichier="data/quiz_magie.json"):
     score = 0
     numero = 1
 
-    # poser les questions
     i = 0
     while i < len(selection):
         q = selection[i]

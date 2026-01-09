@@ -1,158 +1,203 @@
-from utils.input_utils import demander_choix
-from utils.input_utils import demander_nombre
-from utils.input_utils import load_fichier
-from univers.personnages import afficher_personnage,initialiser_personnage
-from univers.maison import repartition_maison
+import random
+from utils.input_utils import load_fichier, demander_texte
+from univers.personnages import ajouter_objet, afficher_personnage
+from univers.maison import actualiser_points_maison, afficher_maison_gagnante
 
 
-def rencontrer_amis(joueur):
-    print("\n=== Chapitre 2 : Le Poudlard Express ===")
-    print("Tu montes dans le train. Les couloirs sont remplis d’élèves excités.")
-    print("Un garçon roux arrive :")
-    print("— Salut ! Moi c’est Ron Weasley. Je peux m’asseoir ?")
+def charger_sorts(chemin_fichier):
+    donnees = load_fichier(chemin_fichier)
 
-    choix = demander_choix(
-        "Que fais-tu ?",
-        ["Oui, bien sûr !", "Non, je préfère être seul."]
-    )
+    sorts = []
 
-    if choix == "Oui, bien sûr !":
-        joueur["Attributs"]["loyauté"] = joueur["Attributs"]["loyauté"] + 1
-        print("Ron : — Super ! J’espère que tu seras dans une bonne maison.")
+    if isinstance(donnees, list):
+        # liste directe
+        i = 0
+        while i < len(donnees):
+            sorts.append(donnees[i])
+            i = i + 1
     else:
-        joueur["Attributs"]["ambition"] = joueur["Attributs"]["ambition"] + 1
-        print("Ron : — D’accord... (il a l’air un peu déçu)")
+        # dict : on prend les valeurs
+        for cle in donnees:
+            sorts.append(donnees[cle])
 
-    print("\nUne fille avec beaucoup de livres arrive :")
-    print("— Je suis Hermione Granger. Vous avez vu un crapaud perdu ?")
-
-    choix2 = demander_choix(
-        "Que réponds-tu ?",
-        ["Je t’aide à chercher.", "Je ne sais pas, désolé."]
-    )
-
-    if choix2 == "Je t’aide à chercher.":
-        joueur["Attributs"]["intelligence"] = joueur["Attributs"]["intelligence"] + 1
-        print("Hermione : — Merci, c’est gentil !")
-    else:
-        joueur["Attributs"]["courage"] = joueur["Attributs"]["courage"] + 1
-        print("Hermione : — Bon... Je vais chercher toute seule alors.")
-
-    print("\nUn garçon blond arrive avec un sourire bizarre :")
-    print("— Drago Malefoy. Si tu veux éviter les mauvaises fréquentations, tu peux venir avec moi.")
-
-    choix3 = demander_choix(
-        "Tu fais quoi ?",
-        ["Je refuse calmement.", "Je l’ignore.", "Je réponds sèchement."]
-    )
-
-    if choix3 == "Je refuse calmement.":
-        joueur["Attributs"]["loyauté"] = joueur["Attributs"]["loyauté"] + 1
-        print("Drago : — Dommage…")
-    elif choix3 == "Je l’ignore.":
-        joueur["Attributs"]["ambition"] = joueur["Attributs"]["ambition"] + 1
-        print("Drago : — Très bien, fais comme tu veux.")
-    else:
-        joueur["Attributs"]["courage"] = joueur["Attributs"]["courage"] + 1
-        print("Drago : — Insolent !")
-
-    print("\nTes attributs ont un peu évolué :")
-    print(joueur["Attributs"])
-    input("Appuie sur Entrée pour continuer...")
+    return sorts
 
 
-def mot_de_bienvenue():
-    print("\n=== Arrivée à Poudlard ===")
-    print("Le château est immense. Tu entres dans la Grande Salle.")
-    print("Dumbledore se lève et dit :")
-    print("« Bienvenue à Poudlard ! Que cette année soit pleine de découvertes. »")
-    input("Appuie sur Entrée pour continuer...")
+def apprendre_sorts(joueur, chemin_fichier="data/sorts.json"):
+    print("\n=== Chapitre 3 : Les premiers cours de magie ===")
 
+    sorts = charger_sorts(chemin_fichier)
 
-def ceremonie_repartition(joueur):
-    print("\n=== Cérémonie de répartition ===")
-    print("Le Choixpeau magique descend sur ta tête et te pose des questions...")
+    offensif = 0
+    defensif = 0
+    utilitaire = 0
 
-    questions = [
-        (
-            "Tu vois quelqu’un en difficulté. Que fais-tu ?",
-            ["Je fonce", "Je réfléchis", "Je demande de l’aide", "J’observe"],
-            ["Gryffondor", "Serpentard", "Poufsouffle", "Serdaigle"]
-        ),
-        (
-            "Qu’est-ce qui compte le plus pour toi ?",
-            ["Le courage", "La réussite", "L’amitié", "Le savoir"],
-            ["Gryffondor", "Serpentard", "Poufsouffle", "Serdaigle"]
-        ),
-        (
-            "Quel type de personne es-tu ?",
-            ["Audacieux", "Ambitieux", "Patient", "Curieux"],
-            ["Gryffondor", "Serpentard", "Poufsouffle", "Serdaigle"]
-        )
-    ]
+    appris = []
 
-    maison = repartition_maison(joueur, questions)
-    joueur["Maison"] = maison
+    # objectif : 1 offensif, 1 defensif, 3 utilitaires
+    while offensif < 1 or defensif < 1 or utilitaire < 3:
+        sort = random.choice(sorts)
 
-    print("\nLe Choixpeau crie :")
-    print(maison + " !!!")
-    input("Appuie sur Entrée pour continuer...")
+        nom = ""
+        type_sort = ""
+        description = ""
 
+        # sort peut être dict ou liste
+        if isinstance(sort, dict):
+            if "nom" in sort:
+                nom = str(sort["nom"])
+            if "type" in sort:
+                type_sort = str(sort["type"])
+            if "description" in sort:
+                description = str(sort["description"])
+        else:
+            if len(sort) >= 1:
+                nom = str(sort[0])
+            if len(sort) >= 2:
+                type_sort = str(sort[1])
+            if len(sort) >= 3:
+                description = str(sort[2])
 
-def installation_salle_commune(joueur, chemin_fichier="data/maisons.json"):
-    print("\n=== Installation dans la salle commune ===")
+        # sécurité simple : si le sort n'a pas de nom/type, on recommence
+        if nom == "" or type_sort == "":
+            continue
 
-    maisons = load_fichier(chemin_fichier)
-    maison_joueur = joueur.get("Maison", "")
+        # éviter les doublons
+        deja = False
+        i = 0
+        while i < len(appris):
+            if appris[i]["nom"] == nom:
+                deja = True
+            i = i + 1
 
-    if maison_joueur not in maisons:
-        print("Erreur : maison introuvable dans maisons.json")
-        return
+        if deja:
+            continue
 
-    infos = maisons[maison_joueur]
+        t = type_sort.lower().strip()
 
-    description = ""
-    message = ""
-    couleurs = []
+        # ne pas dépasser les quotas
+        if t == "offensif":
+            if offensif >= 1:
+                continue
+        elif t == "defensif" or t == "défensif":
+            if defensif >= 1:
+                continue
+        else:
+            if utilitaire >= 3:
+                continue
 
-    # On reste simple : soit c’est un dict, soit une liste
-    if isinstance(infos, dict):
-        if "description" in infos:
-            description = infos["description"]
-        if "message" in infos:
-            message = infos["message"]
-        if "couleurs" in infos:
-            couleurs = infos["couleurs"]
-    else:
-        # si c'est une liste : [description, message, couleurs]
-        if len(infos) >= 1:
-            description = infos[0]
-        if len(infos) >= 2:
-            message = infos[1]
-        if len(infos) >= 3:
-            couleurs = infos[2]
+        # valider l'apprentissage
+        appris.append({"nom": nom, "type": type_sort, "description": description})
+        ajouter_objet(joueur, "Sortilèges", nom)
 
-    if description != "":
-        print(description)
-    if message != "":
-        print(message)
+        if t == "offensif":
+            offensif = offensif + 1
+        elif t == "defensif" or t == "défensif":
+            defensif = defensif + 1
+        else:
+            utilitaire = utilitaire + 1
 
-    if isinstance(couleurs, list) and len(couleurs) > 0:
-        print("Couleurs de la maison : " + ", ".join(couleurs))
+        print("\nTu apprends un nouveau sort : " + nom + " (" + type_sort + ")")
+        if description != "":
+            print("Description : " + description)
+        input("Appuie sur Entrée pour continuer...")
+
+    print("\nTu as appris assez de sortilèges pour commencer l’année !")
+    print("Récapitulatif :")
+    j = 0
+    while j < len(appris):
+        s = appris[j]
+        print("- " + s["nom"] + " (" + s["type"] + ")")
+        j = j + 1
 
     input("Appuie sur Entrée pour continuer...")
 
 
-def lancer_chapitre_2(personnage):
-    rencontrer_amis(personnage)
-    mot_de_bienvenue()
-    ceremonie_repartition(personnage)
-    installation_salle_commune(personnage)
+def charger_questions(chemin_fichier):
+    donnees = load_fichier(chemin_fichier)
+    questions = []
+
+    if isinstance(donnees, list):
+        k = 0
+        while k < len(donnees):
+            questions.append(donnees[k])
+            k = k + 1
+    else:
+        for cle in donnees:
+            questions.append(donnees[cle])
+
+    return questions
+
+
+def quiz_magie(joueur, chemin_fichier="data/quiz_magie.json"):
+    print("\n=== Quiz de magie ===")
+    print("Tu dois répondre à 4 questions. Chaque bonne réponse rapporte 25 points.")
+
+    questions = charger_questions(chemin_fichier)
+
+    # sélectionner 4 questions différentes
+    selection = []
+    while len(selection) < 4:
+        q = random.choice(questions)
+
+        existe = False
+        i = 0
+        while i < len(selection):
+            if selection[i] == q:
+                existe = True
+            i = i + 1
+
+        if not existe:
+            selection.append(q)
+
+    score = 0
+    numero = 1
+
+    # poser les questions
+    i = 0
+    while i < len(selection):
+        q = selection[i]
+
+        question = ""
+        reponse = ""
+
+        if isinstance(q, dict):
+            if "question" in q:
+                question = str(q["question"])
+            if "reponse" in q:
+                reponse = str(q["reponse"])
+        else:
+            if len(q) >= 1:
+                question = str(q[0])
+            if len(q) >= 2:
+                reponse = str(q[1])
+
+        print("\n" + str(numero) + ". " + question)
+        saisie = demander_texte("> ")
+
+        if saisie.lower().strip() == reponse.lower().strip():
+            print("Bonne réponse ! +25 points")
+            score = score + 25
+        else:
+            print("Mauvaise réponse. La bonne réponse était : " + reponse)
+
+        numero = numero + 1
+        i = i + 1
+
+    print("\nScore total : " + str(score) + " points")
+    input("Appuie sur Entrée pour continuer...")
+    return score
+
+
+def lancer_chapitre_3(personnage, maisons):
+    apprendre_sorts(personnage)
+    points = quiz_magie(personnage)
+
+    nom_maison = personnage.get("Maison", "")
+    if nom_maison != "":
+        actualiser_points_maison(maisons, nom_maison, points)
+        afficher_maison_gagnante(maisons)
+
     afficher_personnage(personnage)
-
-    print("\nFin du Chapitre 2 : tu es maintenant officiellement élève à Poudlard !")
-    return personnage
-
-joueur = initialiser_personnage("nom","prenom", None)
-ceremonie_repartition(joueur)
-installation_salle_commune(joueur)
+    print("\nFin du Chapitre 3 : ton année commence vraiment !")
+    return personnage, maisons

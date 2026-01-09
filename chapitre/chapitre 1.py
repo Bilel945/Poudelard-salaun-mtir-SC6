@@ -98,17 +98,14 @@ def acheter_fournitures(personnage, chemin_fichier="data/inventaire.json"):
     print("Catalogue des objets disponibles :")
 
     numeros = sorted(catalogue.key(), key=lambda x: int(x))
-#trier le catalogue puis on l'afffiche
     for num in numeros:
         nom_objet, prix = catalogue[num]
         print(f"{num}. {nom_objet} - {prix} galions")
 
     obligatoires = {"Baguette magique", "robe de sorcier", "Manuel de potions"}
-# objet qu'il doit acheter
     while obligatoires:
         argent = personnage["Argent"]
 
-        # Prix minimum des objets obligatoires restant
         prix_obligatoires = [
             catalogue[num][1]
             for num in numeros
@@ -116,7 +113,6 @@ def acheter_fournitures(personnage, chemin_fichier="data/inventaire.json"):
         ]
         min_obligatoire = min(prix_obligatoires)
 
-        # Si on n'a même plus assez pour le moins cher des obligatoires → game over
         if argent < min_obligatoire:
             print(
                 "\nVous n'avez plus assez d'argent pour acheter toutes les "
@@ -143,7 +139,6 @@ def acheter_fournitures(personnage, chemin_fichier="data/inventaire.json"):
 
         nom_choisi, prix = catalogue[num_str]
 
-        # Vérifier budget pour cet objet précis
         if personnage["Argent"] < prix:
             print(
                 f"\nVous n'avez pas assez d'argent pour acheter {nom_choisi} "
@@ -151,25 +146,22 @@ def acheter_fournitures(personnage, chemin_fichier="data/inventaire.json"):
             )
             exit(0)
 
-        # Achat
         modifier_argent(personnage, -prix)
         ajouter_objet(personnage, "Inventaire", nom_choisi)
         print(f"Vous avez acheté : {nom_choisi} (-{prix} galions).")
 
-        # Si c'était un objet obligatoire, on le retire de la liste à acheter
         if nom_choisi in obligatoires:
             obligatoires.remove(nom_choisi)
 
     print("\nTous les objets obligatoires ont été achetés !")
     print("Il est temps de choisir votre animal de compagnie pour Poudlard !\n")
 
-    # Choix de l'animal
-    animaux = [
+    animaux = {
         ("Chouette", 20),
         ("Chat", 15),
         ("Rat", 10),
         ("Crapaud", 5),
-    ]
+    }
 
     print(f"Vous avez {personnage['Argent']} galions.")
     print("Voici les animaux disponibles :")
