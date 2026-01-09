@@ -186,7 +186,7 @@ def quiz_magie( chemin_fichier="data/quiz_magie.json"):
 
 def lancer_chapitre_3(personnage, maisons):
     apprendre_sorts(personnage)
-    points = quiz_magie(personnage)
+    points = quiz_magie()
 
     nom_maison = personnage.get("Maison", "")
     if nom_maison != "":
@@ -196,3 +196,6 @@ def lancer_chapitre_3(personnage, maisons):
     afficher_personnage(personnage)
     print("\nFin du Chapitre 3 : ton année commence vraiment !")
     return personnage, maisons
+
+if __name__ == "__main__":
+    lancer_chapitre_3()

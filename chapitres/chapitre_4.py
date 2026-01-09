@@ -1,4 +1,5 @@
 import random
+from utils.input_utils import load_fichier
 
 def creer_equipe(maison, equipe_data, est_joueur=False, joueur=None):
     equipe = {
@@ -32,8 +33,10 @@ def afficher_score(e1, e2):
     print("Score actuel :")
     print(e1["maison"], ":", e1["score"], "points")
     print(e2["maison"], ":", e2["score"], "points")
+
+
 def match_quidditch(joueur, maisons, equipes_data):
-    maison_joueur = joueur["Maison"]
+    maison_joueur = joueur.get("Maison") or joueur.get("maison") or "Gryffondor"
     maison_adverse = random.choice([m for m in maisons if m != maison_joueur])
 
     equipe_joueur = creer_equipe(maison_joueur, equipes_data, True, joueur)
@@ -44,15 +47,26 @@ def match_quidditch(joueur, maisons, equipes_data):
     tours = 0
     vif_attrape = False
 
-    while tours < 10 and not vif_attrape:
+    while tours < 5 and not vif_attrape:
+        print(f"\n--- Tour {tours + 1} ---")
         tentative_marque(equipe_joueur, equipe_adverse)
         tentative_marque(equipe_adverse, equipe_joueur)
 
         if apparition_vifdor():
             attraper_vifdor(equipe_joueur, equipe_adverse)
             vif_attrape = True
-
-        afficher_score(equipe_joueur, equipe_adverse)
         tours += 1
 
+    afficher_score(equipe_joueur, equipe_adverse)
     print(" Fin du match !")
+
+def lancer_chapitre_4(personnage, maisons_points):
+    print("\n=== CHAPITRE 4 : Le Match de Quidditch ===")
+
+    equipes_data = load_fichier("data/equipes_quidditch.json")
+
+    if not equipes_data:
+        print("Erreur : Impossible de charger les équipes.")
+        return personnage, maisons_points
+    match_quidditch(personnage, maisons_points.keys(), equipes_data)
+    return personnage, maisons_points
