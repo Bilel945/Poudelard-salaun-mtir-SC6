@@ -8,6 +8,7 @@ def introduction():
     print("Tu vas créer ton personnage et vivre ta première journée de sorcier.")
     input("Appuie sur Entrée pour commencer ton aventure")
 
+
 def creer_personnage():
     nom = input("Entrer le nom de votre personnage : ")
     valide = False
