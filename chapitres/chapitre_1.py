@@ -1,17 +1,39 @@
 from utils.input_utils import demander_choix, demander_texte, demander_nombre, load_fichier
 from univers.personnages import initialiser_personnage, afficher_personnage, modifier_argent, ajouter_objet
-
+import time
 
 def introduction():
     print("Bienvenue dans le monde magique de Poudlard !")
+    time.sleep(2)
     print("Tu vas créer ton personnage et vivre ta première journée de sorcier.")
     input("Appuie sur Entrée pour commencer ton aventure")
 
-
 def creer_personnage():
-    print("\n=== Création de ton personnage ===")
-    nom = demander_texte("Entrez le nom de votre personnage : ")
-    prenom = demander_texte("Entrez le prénom de votre personnage : ")
+    nom = input("Entrer le nom de votre personnage : ")
+    valide = False
+
+    while not valide:
+        valide = True
+        for c in nom:
+            if not (('a' <= c <= 'z') or ('A' <= c <= 'Z')):
+                valide = False
+                break
+        if not valide or nom == "":
+            print("Erreur : le nom ne doit contenir que des lettres.")
+            nom = input("Entrer le nom de votre personnage : ")
+
+    prenom = input("Entrez le prénom de votre personnage : ")
+    valide = False
+
+    while not valide:
+        valide = True
+        for c in prenom:
+            if not (('a' <= c <= 'z') or ('A' <= c <= 'Z')):
+                valide = False
+                break
+        if not valide or prenom == "":
+            print("Erreur : le prénom ne doit contenir que des lettres.")
+            prenom = input("Entrer le prénom de votre personnage : ")
 
     print("\nChoisissez vos attributs :")
     courage = demander_nombre("Niveau de courage (1-10) : ", 1, 10)
@@ -27,9 +49,12 @@ def creer_personnage():
     }
 
     personnage = initialiser_personnage(nom, prenom, attributs)
+
     print("\n=== Profil du personnage créé ===")
     afficher_personnage(personnage)
+
     return personnage
+
 
 
 def recevoir_lettre(personnage):
